@@ -1472,14 +1472,53 @@
         Ante dudas o malestar, consultar con el médico o urgencias.
     </footer>
 
-    <!-- Modal de confirmación -->
+    <!-- Modal de confirmación en dos pasos (Borrar todo) -->
     <div id="delete-modal" class="modal-backdrop hidden">
         <div class="modal-card">
-            <div class="modal-title">¿Borrar todo el registro?</div>
-            <div class="modal-text">Se eliminarán todas las mediciones guardadas (también en la nube si estás en línea). Esta acción no se puede deshacer.</div>
+            <!-- Paso 1 -->
+            <div id="delete-step-1">
+                <div class="modal-title">¿Borrar todo el registro?</div>
+                <div class="modal-text">
+                    Se eliminarán todas las mediciones guardadas (también en la nube si estás en línea). Esta acción no se puede deshacer.
+                </div>
+                <div class="actions-grid">
+                    <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+                    <button type="button" class="btn" style="background-color:#d97706;color:#ffffff;" onclick="goToDeleteStep2()">Continuar</button>
+                </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div id="delete-step-2" class="hidden">
+                <div class="modal-title" style="color:#b91c1c;">Confirmación final</div>
+                <div class="modal-text" style="margin-bottom:10px;">
+                    Escribe <strong>BORRAR</strong> para confirmar que quieres vaciar todo el historial:
+                </div>
+                <input
+                    type="text"
+                    id="delete-confirm-input"
+                    placeholder="BORRAR"
+                    autocomplete="off"
+                    oninput="checkDeleteInput()"
+                    style="width:100%;padding:11px 12px;border:2px solid #cbd5e1;border-radius:10px;font-size:15px;font-weight:700;text-align:center;margin-bottom:14px;outline:none;color:#0f172a;background-color:#f8fafc;"
+                >
+                <div class="actions-grid">
+                    <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+                    <button type="button" id="btn-confirm-delete-all" class="btn" disabled style="background-color:#dc2626;color:#ffffff;opacity:0.45;cursor:not-allowed;" onclick="clearAllRecords()">Sí, borrar todo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación para borrar una toma -->
+    <div id="delete-single-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-title">¿Borrar esta medición?</div>
+            <div id="delete-single-text" class="modal-text">
+                Se eliminará este registro (también en la nube si estás en línea).
+            </div>
             <div class="actions-grid">
-                <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
-                <button type="button" class="btn" style="background-color:#dc2626;color:#ffffff;" onclick="clearAllRecords()">Sí, borrar</button>
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteSingleModal()">Cancelar</button>
+                <button type="button" class="btn" style="background-color:#dc2626;color:#ffffff;" onclick="confirmDeleteSingleRecord()">Borrar</button>
             </div>
         </div>
     </div>
@@ -1573,6 +1612,7 @@
         let db = null;
         let isOnline = false;
         let seedCheckedInCloud = false;
+        let pendingDeleteId = null;
 
         // Cargar estado inicial desde localStorage + asegurar seed si está vacío
         function loadLocalRecords() {
@@ -1895,7 +1935,28 @@
             showToast('Guardado en local: ' + newRecord.comida + ' (' + newRecord.glucosa + ' mg/dL)');
         }
 
-        async function deleteSingleRecord(id) {
+        // Confirmación simple para borrar una sola medición
+        function deleteSingleRecord(id) {
+            const target = records.find((r) => r.id === id);
+            pendingDeleteId = id;
+            const detail = target
+                ? `${target.comida} (${formatDisplayDate(target.fecha)} · ${target.hora} · ${target.glucosa} mg/dL)`
+                : 'esta medición';
+            document.getElementById('delete-single-text').textContent =
+                `Se eliminará ${detail} (también en la nube si estás en línea).`;
+            document.getElementById('delete-single-modal').classList.remove('hidden');
+        }
+
+        function closeDeleteSingleModal() {
+            pendingDeleteId = null;
+            document.getElementById('delete-single-modal').classList.add('hidden');
+        }
+
+        async function confirmDeleteSingleRecord() {
+            const id = pendingDeleteId;
+            if (!id) return;
+            closeDeleteSingleModal();
+
             records = records.filter((r) => r.id !== id);
             saveLocalRecords();
             updateLogBadge();
@@ -2022,12 +2083,33 @@
             copyTextFallback(text, 'Historial copiado para WhatsApp');
         }
 
+        // Confirmación en dos pasos para borrar todo
         function openDeleteModal() {
             if (records.length === 0) {
                 showToast('El registro ya está vacío');
                 return;
             }
+            document.getElementById('delete-step-1').classList.remove('hidden');
+            document.getElementById('delete-step-2').classList.add('hidden');
+            const input = document.getElementById('delete-confirm-input');
+            input.value = '';
+            checkDeleteInput();
             document.getElementById('delete-modal').classList.remove('hidden');
+        }
+
+        function goToDeleteStep2() {
+            document.getElementById('delete-step-1').classList.add('hidden');
+            document.getElementById('delete-step-2').classList.remove('hidden');
+            document.getElementById('delete-confirm-input').focus();
+        }
+
+        function checkDeleteInput() {
+            const val = document.getElementById('delete-confirm-input').value.trim().toUpperCase();
+            const btn = document.getElementById('btn-confirm-delete-all');
+            const enabled = val === 'BORRAR';
+            btn.disabled = !enabled;
+            btn.style.opacity = enabled ? '1' : '0.45';
+            btn.style.cursor = enabled ? 'pointer' : 'not-allowed';
         }
 
         function closeDeleteModal() {
@@ -2035,6 +2117,9 @@
         }
 
         async function clearAllRecords() {
+            const val = document.getElementById('delete-confirm-input').value.trim().toUpperCase();
+            if (val !== 'BORRAR') return;
+
             const toDelete = [...records];
             records = [];
             saveLocalRecords();
@@ -2287,9 +2372,13 @@
         window.calculateDose = calculateDose;
         window.saveRecord = saveRecord;
         window.deleteSingleRecord = deleteSingleRecord;
+        window.closeDeleteSingleModal = closeDeleteSingleModal;
+        window.confirmDeleteSingleRecord = confirmDeleteSingleRecord;
         window.copyCurrentResult = copyCurrentResult;
         window.copyWhatsAppHistory = copyWhatsAppHistory;
         window.openDeleteModal = openDeleteModal;
+        window.goToDeleteStep2 = goToDeleteStep2;
+        window.checkDeleteInput = checkDeleteInput;
         window.closeDeleteModal = closeDeleteModal;
         window.clearAllRecords = clearAllRecords;
         window.setReportPeriod = setReportPeriod;
