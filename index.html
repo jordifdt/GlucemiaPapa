@@ -177,6 +177,7 @@
             margin: 0 auto;
             padding: 14px;
             flex: 1;
+            touch-action: pan-y;
         }
 
         .section-view {
@@ -1057,7 +1058,7 @@
         </div>
     </header>
 
-    <main class="main-content">
+    <main class="main-content" id="swipe-area">
 
         <section id="view-calc" class="section-view">
 
@@ -1461,6 +1462,9 @@
             }
         ];
 
+        const TAB_ORDER = ['calc', 'summary', 'log', 'reports'];
+        let currentTab = 'calc';
+
         const STORAGE_KEY = 'control_insulina_papa_registros_v3';
         let currentMeal = 'desayuno';
         let lastCalculation = null;
@@ -1584,8 +1588,8 @@
         }
 
         function switchTab(tab) {
-            const tabs = ['calc', 'summary', 'log', 'reports'];
-            tabs.forEach((t) => {
+            currentTab = tab;
+            TAB_ORDER.forEach((t) => {
                 const view = document.getElementById('view-' + t);
                 const btn = document.getElementById('tab-' + t);
                 if (t === tab) {
@@ -1598,6 +1602,45 @@
             });
             if (tab === 'log') renderLogList();
             if (tab === 'reports') renderReports();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        // Navegación por gesto táctil (deslizar izquierda/derecha)
+        function initSwipeNavigation() {
+            const area = document.getElementById('swipe-area');
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let tracking = false;
+
+            area.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                const target = e.target;
+                // Evitar interferir con inputs, gráficos con scroll horizontal o modales
+                if (target.closest('input, textarea, select, .chart-container, .modal-backdrop')) {
+                    tracking = false;
+                    return;
+                }
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+                tracking = true;
+            }, { passive: true });
+
+            area.addEventListener('touchend', (e) => {
+                if (!tracking || e.changedTouches.length !== 1) return;
+                tracking = false;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+
+                // Umbral mínimo horizontal y que predomine sobre el scroll vertical
+                if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    const idx = TAB_ORDER.indexOf(currentTab);
+                    if (dx < 0 && idx < TAB_ORDER.length - 1) {
+                        switchTab(TAB_ORDER[idx + 1]);
+                    } else if (dx > 0 && idx > 0) {
+                        switchTab(TAB_ORDER[idx - 1]);
+                    }
+                }
+            }, { passive: true });
         }
 
         function selectMeal(meal) {
@@ -2225,6 +2268,7 @@
         updateLogBadge();
         renderLogList();
         renderReports();
+        initSwipeNavigation();
         initFirebase();
     </script>
 </body>
