@@ -6,7 +6,6 @@
     <meta name="color-scheme" content="light">
     <title>Control de Insulina - Papá</title>
     <style>
-        /* Reset y colores explícitos de alto contraste para Android / iOS / Visor WhatsApp */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -29,7 +28,6 @@
             flex-direction: column;
         }
 
-        /* Cabecera azul */
         .app-header {
             background-color: #1d4ed8;
             color: #ffffff;
@@ -55,20 +53,9 @@
 
         .brand {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .brand-icon {
-            background-color: rgba(255, 255, 255, 0.2);
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: center;
-            flex-shrink: 0;
+            min-width: 0;
         }
 
         .brand-title {
@@ -85,6 +72,7 @@
             font-size: 11px;
             color: #dbeafe;
             font-weight: 500;
+            margin-top: 1px;
         }
 
         .header-status-group {
@@ -134,7 +122,6 @@
             border-radius: 999px;
         }
 
-        /* Navegación por 4 pestañas */
         .nav-tabs {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -184,7 +171,6 @@
             line-height: 1.2;
         }
 
-        /* Contenedor principal */
         .main-content {
             max-width: 560px;
             width: 100%;
@@ -203,7 +189,6 @@
             display: none !important;
         }
 
-        /* Tarjetas */
         .card {
             background-color: #ffffff;
             border: 1px solid #e2e8f0;
@@ -222,7 +207,6 @@
             margin-bottom: 10px;
         }
 
-        /* Botones de comida */
         .meal-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -260,7 +244,6 @@
             line-height: 1;
         }
 
-        /* Input Glucemia */
         .glucose-wrapper {
             position: relative;
             display: flex;
@@ -269,7 +252,7 @@
 
         .glucose-input {
             width: 100%;
-            font-size: 38px;
+            font-size: 34px;
             font-weight: 800;
             text-align: center;
             padding: 13px 68px 13px 16px;
@@ -279,6 +262,12 @@
             color: #0f172a;
             outline: none;
             -moz-appearance: textfield;
+        }
+
+        .glucose-input::placeholder {
+            font-size: 20px;
+            font-weight: 700;
+            color: #94a3b8;
         }
 
         .glucose-input:focus {
@@ -323,28 +312,6 @@
             padding: 4px 6px;
         }
 
-        /* Placeholder */
-        .placeholder-box {
-            background-color: #eff6ff;
-            border: 2px dashed #93c5fd;
-            border-radius: 16px;
-            padding: 22px 16px;
-            text-align: center;
-        }
-
-        .placeholder-title {
-            color: #1e40af;
-            font-weight: 700;
-            font-size: 15px;
-        }
-
-        .placeholder-sub {
-            color: #2563eb;
-            font-size: 12px;
-            margin-top: 4px;
-        }
-
-        /* Banner de estado */
         .status-banner {
             border-radius: 14px;
             padding: 13px 14px;
@@ -390,7 +357,6 @@
             line-height: 1.4;
         }
 
-        /* Tarjeta Novorapid */
         .dose-card {
             background-color: #ffffff;
             border: 1px solid #e2e8f0;
@@ -475,7 +441,6 @@
             border-top-color: #fee2e2;
         }
 
-        /* Tarjeta Abasaglar */
         .basal-card {
             background-color: #ffffff;
             border: 1px solid #e2e8f0;
@@ -548,35 +513,6 @@
             color: #312e81;
         }
 
-        /* Medicación Oral */
-        .oral-card {
-            background-color: #eef2ff;
-            border: 1px solid #c7d2fe;
-            border-radius: 14px;
-            padding: 12px 14px;
-        }
-
-        .oral-title {
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: #3730a3;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .oral-list {
-            font-size: 13px;
-            font-weight: 600;
-            color: #1e1b4b;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        /* Botones */
         .actions-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -630,7 +566,6 @@
             color: #1e293b;
         }
 
-        /* Tablas en Pauta */
         .section-heading {
             font-size: 15px;
             font-weight: 800;
@@ -685,10 +620,8 @@
         .td-sub { font-size: 11px; color: #64748b; }
         .td-highlight-blue { font-weight: 800; color: #1d4ed8; background-color: #eff6ff; }
         .td-highlight-indigo { font-weight: 800; color: #4338ca; background-color: #eef2ff; }
-        .td-highlight-green { font-weight: 800; color: #047857; }
         .td-muted { color: #94a3b8; }
 
-        /* Lista de correcciones */
         .corr-list {
             display: flex;
             flex-direction: column;
@@ -729,7 +662,6 @@
             color: #1e3a8a;
         }
 
-        /* Registro */
         .log-list {
             display: flex;
             flex-direction: column;
@@ -738,15 +670,20 @@
 
         .log-item {
             background-color: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #dbe4f0;
+            border-left: 5px solid #3b82f6;
             border-radius: 14px;
             padding: 12px 13px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
         }
+
+        .log-item.hypo { border-left-color: #dc2626; background-color: #fffafa; }
+        .log-item.normal { border-left-color: #0d9488; }
+        .log-item.correction { border-left-color: #d97706; }
 
         .log-info {
             flex: 1;
@@ -782,8 +719,9 @@
         .tag-novo {
             font-size: 11px;
             font-weight: 800;
-            color: #1d4ed8;
-            background-color: #eff6ff;
+            color: #0f766e;
+            background-color: #f0fdfa;
+            border: 1px solid #99f6e4;
             padding: 2px 7px;
             border-radius: 6px;
         }
@@ -791,8 +729,9 @@
         .tag-aba {
             font-size: 11px;
             font-weight: 800;
-            color: #4338ca;
+            color: #3730a3;
             background-color: #eef2ff;
+            border: 1px solid #c7d2fe;
             padding: 2px 7px;
             border-radius: 6px;
         }
@@ -852,7 +791,6 @@
             text-align: center;
         }
 
-        /* INFORMES */
         .period-toggle {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -992,7 +930,6 @@
             display: none;
         }
 
-        /* Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1026,7 +963,6 @@
             margin-bottom: 16px;
         }
 
-        /* Toast */
         .toast {
             position: fixed;
             bottom: 22px;
@@ -1052,7 +988,6 @@
             color: #64748b;
         }
 
-        /* Estilos limpios de impresión / PDF */
         @media print {
             body {
                 background-color: #ffffff !important;
@@ -1084,21 +1019,12 @@
 </head>
 <body>
 
-    <!-- Cabecera -->
     <header class="app-header">
         <div class="header-inner">
             <div class="header-top">
                 <div class="brand">
-                    <div class="brand-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:block;">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="brand-title">Control de Insulina - Papá</div>
-                        <div class="brand-sub">Pauta médica sincronizada</div>
-                    </div>
+                    <div class="brand-title">Control de Insulina - Papá</div>
+                    <div class="brand-sub">Pauta médica sincronizada</div>
                 </div>
                 <div class="header-status-group">
                     <div id="sync-badge" class="sync-badge" title="Estado de sincronización">
@@ -1131,10 +1057,8 @@
         </div>
     </header>
 
-    <!-- Contenido Principal -->
     <main class="main-content">
 
-        <!-- ================= PESTAÑA 1: CALCULADORA ================= -->
         <section id="view-calc" class="section-view">
 
             <div class="card">
@@ -1163,7 +1087,7 @@
                         id="glucose-input"
                         class="glucose-input"
                         inputmode="numeric"
-                        placeholder="Ej: 165"
+                        placeholder="Introducir valor"
                         min="10"
                         max="800"
                         oninput="calculateDose()"
@@ -1174,11 +1098,6 @@
                     <span>Cálculo automático al escribir</span>
                     <button type="button" class="btn-link" onclick="clearGlucose()">Limpiar</button>
                 </div>
-            </div>
-
-            <div id="result-placeholder" class="placeholder-box">
-                <div class="placeholder-title">Introduce el valor de glucosa arriba</div>
-                <div class="placeholder-sub">Verás la dosis exacta de insulina y medicación oral.</div>
             </div>
 
             <div id="result-container" class="section-view hidden">
@@ -1221,13 +1140,6 @@
                     <div id="abasaglar-dose" class="basal-dose">0 U</div>
                 </div>
 
-                <div class="oral-card">
-                    <div class="oral-title">
-                        <span aria-hidden="true">💊</span> Medicación oral en esta comida
-                    </div>
-                    <div id="oral-meds-content" class="oral-list"></div>
-                </div>
-
                 <div class="actions-grid">
                     <button type="button" class="btn btn-primary" onclick="saveRecord()">
                         <span aria-hidden="true">💾</span> Guardar en registro
@@ -1239,7 +1151,6 @@
             </div>
         </section>
 
-        <!-- ================= PESTAÑA 2: PAUTA MÉDICA ================= -->
         <section id="view-summary" class="section-view hidden">
 
             <div class="card">
@@ -1274,24 +1185,6 @@
                                 <td class="td-muted">0</td>
                                 <td class="td-muted">0</td>
                                 <td class="td-highlight-indigo">12 U</td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="td-main">Rybelsus 9 mg</div>
-                                    <div class="td-sub">1-0-0</div>
-                                </td>
-                                <td class="td-highlight-green">1</td>
-                                <td class="td-muted">0</td>
-                                <td class="td-muted">0</td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="td-main">Dapagliflozina / Metformina 5/850</div>
-                                    <div class="td-sub">1-0-1</div>
-                                </td>
-                                <td class="td-highlight-green">1</td>
-                                <td class="td-muted">0</td>
-                                <td class="td-highlight-green">1</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1349,7 +1242,6 @@
             </div>
         </section>
 
-        <!-- ================= PESTAÑA 3: REGISTRO ================= -->
         <section id="view-log" class="section-view hidden">
 
             <div class="actions-grid" style="grid-template-columns: 2fr 1fr;">
@@ -1372,7 +1264,6 @@
             </div>
         </section>
 
-        <!-- ================= PESTAÑA 4: INFORMES ================= -->
         <section id="view-reports" class="section-view hidden">
 
             <div class="print-only-header">
@@ -1390,7 +1281,6 @@
                 </button>
             </div>
 
-            <!-- Tarjetas Resumen -->
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Glucemia media</div>
@@ -1419,7 +1309,6 @@
                 </div>
             </div>
 
-            <!-- Desglose por comida -->
             <div class="card">
                 <div class="section-heading">
                     <span aria-hidden="true">🍽️</span> Media por comida
@@ -1443,7 +1332,6 @@
                 </div>
             </div>
 
-            <!-- Gráfico de líneas SVG nativo -->
             <div class="card">
                 <div class="section-heading">
                     <span aria-hidden="true">📈</span> Evolución de la glucosa
@@ -1456,7 +1344,6 @@
                 </div>
             </div>
 
-            <!-- Gráfico de barras SVG nativo -->
             <div class="card">
                 <div class="section-heading">
                     <span aria-hidden="true">📊</span> Comparativa media por comida
@@ -1472,10 +1359,8 @@
         Ante dudas o malestar, consultar con el médico o urgencias.
     </footer>
 
-    <!-- Modal de confirmación en dos pasos (Borrar todo) -->
     <div id="delete-modal" class="modal-backdrop hidden">
         <div class="modal-card">
-            <!-- Paso 1 -->
             <div id="delete-step-1">
                 <div class="modal-title">¿Borrar todo el registro?</div>
                 <div class="modal-text">
@@ -1487,7 +1372,6 @@
                 </div>
             </div>
 
-            <!-- Paso 2 -->
             <div id="delete-step-2" class="hidden">
                 <div class="modal-title" style="color:#b91c1c;">Confirmación final</div>
                 <div class="modal-text" style="margin-bottom:10px;">
@@ -1509,7 +1393,6 @@
         </div>
     </div>
 
-    <!-- Modal de confirmación para borrar una toma -->
     <div id="delete-single-modal" class="modal-backdrop hidden">
         <div class="modal-card">
             <div class="modal-title">¿Borrar esta medición?</div>
@@ -1523,11 +1406,9 @@
         </div>
     </div>
 
-    <!-- Toast -->
     <div id="toast" class="toast hidden"></div>
 
     <script type="module">
-        // Importar Firebase SDK v10 modular desde gstatic CDN
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
             getFirestore,
@@ -1538,7 +1419,6 @@
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Configuración exacta de Firebase del usuario
         const firebaseConfig = {
             apiKey: "AIzaSyD2dcrNzt211KYX7FYKIERJFTZmmyFNSX8",
             authDomain: "datos-glucemia-papa.firebaseapp.com",
@@ -1548,34 +1428,12 @@
             appId: "1:399853000394:web:adc5baa5dcebdea0310633"
         };
 
-        // Pauta médica
         const PAUTA = {
-            desayuno: {
-                label: 'Desayuno',
-                novorapidBase: 5,
-                abasaglar: 0,
-                oral: [
-                    'Rybelsus 9 mg (1 comprimido)',
-                    'Dapagliflozina/metformina 5/850 mg (1 comprimido)'
-                ]
-            },
-            comida: {
-                label: 'Comida',
-                novorapidBase: 8,
-                abasaglar: 0,
-                oral: []
-            },
-            cena: {
-                label: 'Cena',
-                novorapidBase: 10,
-                abasaglar: 12,
-                oral: [
-                    'Dapagliflozina/metformina 5/850 mg (1 comprimido)'
-                ]
-            }
+            desayuno: { label: 'Desayuno', novorapidBase: 5, abasaglar: 0 },
+            comida: { label: 'Comida', novorapidBase: 8, abasaglar: 0 },
+            cena: { label: 'Cena', novorapidBase: 10, abasaglar: 12 }
         };
 
-        // Datos precargados de hoy (29 de diciembre de 2026)
         const SEED_RECORDS = [
             {
                 id: '2026-12-29_comida_1433',
@@ -1614,7 +1472,6 @@
         let seedCheckedInCloud = false;
         let pendingDeleteId = null;
 
-        // Cargar estado inicial desde localStorage + asegurar seed si está vacío
         function loadLocalRecords() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -1670,7 +1527,6 @@
                         cloudList.push({ id: docSnap.id, ...docSnap.data() });
                     });
 
-                    // Si Firestore está vacío al conectar, precargar los 2 registros de hoy
                     if (cloudList.length === 0 && !seedCheckedInCloud) {
                         seedCheckedInCloud = true;
                         for (const item of SEED_RECORDS) {
@@ -1683,7 +1539,6 @@
                         return;
                     }
 
-                    // Asegurar que los datos en memoria se actualicen y guarden en localStorage
                     records = sortRecordsDesc(cloudList);
                     saveLocalRecords();
                     updateLogBadge();
@@ -1764,11 +1619,9 @@
 
         function calculateDose() {
             const rawValue = document.getElementById('glucose-input').value.trim();
-            const placeholder = document.getElementById('result-placeholder');
             const container = document.getElementById('result-container');
 
             if (rawValue === '' || isNaN(rawValue)) {
-                placeholder.classList.remove('hidden');
                 container.classList.add('hidden');
                 lastCalculation = null;
                 return;
@@ -1776,13 +1629,11 @@
 
             const glucose = parseInt(rawValue, 10);
             if (glucose <= 0) {
-                placeholder.classList.remove('hidden');
                 container.classList.add('hidden');
                 lastCalculation = null;
                 return;
             }
 
-            placeholder.classList.add('hidden');
             container.classList.remove('hidden');
 
             const mealData = PAUTA[currentMeal];
@@ -1850,7 +1701,6 @@
             document.getElementById('novorapid-breakdown').textContent = breakdownText;
             document.getElementById('timing-text').textContent = timingText;
 
-            // Abasaglar
             const abasaglarCard = document.getElementById('abasaglar-card');
             const abasaglarText = document.getElementById('abasaglar-text');
             const abasaglarDose = document.getElementById('abasaglar-dose');
@@ -1863,14 +1713,6 @@
                 abasaglarCard.className = 'basal-card';
                 abasaglarText.textContent = 'No corresponde (0 U)';
                 abasaglarDose.textContent = '0 U';
-            }
-
-            // Medicación oral
-            const oralContainer = document.getElementById('oral-meds-content');
-            if (mealData.oral.length > 0) {
-                oralContainer.innerHTML = mealData.oral.map((med) => '<div>• ' + med + '</div>').join('');
-            } else {
-                oralContainer.innerHTML = '<div style="font-style:italic;color:#4338ca;font-weight:500;">Ninguna pastilla en la comida.</div>';
             }
 
             lastCalculation = {
@@ -1914,14 +1756,12 @@
                 timestamp: now.getTime()
             };
 
-            // Guardar en local primero (respuesta inmediata)
             records = sortRecordsDesc([newRecord, ...records.filter((r) => r.id !== id)]);
             saveLocalRecords();
             updateLogBadge();
             renderLogList();
             renderReports();
 
-            // Intentar guardar en Firestore
             if (db) {
                 try {
                     await setDoc(doc(db, 'registros', id), newRecord);
@@ -1935,7 +1775,6 @@
             showToast('Guardado en local: ' + newRecord.comida + ' (' + newRecord.glucosa + ' mg/dL)');
         }
 
-        // Confirmación simple para borrar una sola medición
         function deleteSingleRecord(id) {
             const target = records.find((r) => r.id === id);
             pendingDeleteId = id;
@@ -2006,7 +1845,7 @@
                     ? ' (+' + r.novorapidCorreccion + ' corr.)'
                     : '';
                 return (
-                    '<div class="log-item">' +
+                    '<div class="log-item ' + st + '">' +
                         '<div class="log-info">' +
                             '<div class="log-meta">' +
                                 '<span class="log-meal">' + r.comida + '</span>' +
@@ -2083,7 +1922,6 @@
             copyTextFallback(text, 'Historial copiado para WhatsApp');
         }
 
-        // Confirmación en dos pasos para borrar todo
         function openDeleteModal() {
             if (records.length === 0) {
                 showToast('El registro ya está vacío');
@@ -2138,7 +1976,6 @@
             showToast('Registro borrado');
         }
 
-        // ================= INFORMES Y GRÁFICOS SVG NATIVOS =================
         function setReportPeriod(days) {
             reportDays = days;
             document.getElementById('period-7').classList.toggle('active', days === 7);
@@ -2186,11 +2023,7 @@
             let totalNovo = 0;
             let totalAba = 0;
 
-            const byMeal = {
-                Desayuno: [],
-                Comida: [],
-                Cena: []
-            };
+            const byMeal = { Desayuno: [], Comida: [], Cena: [] };
 
             filtered.forEach((r) => {
                 const g = Number(r.glucosa) || 0;
@@ -2233,7 +2066,6 @@
             document.getElementById('avg-cena').textContent = byMeal.Cena.length ? mealAvg.Cena : '--';
             document.getElementById('cnt-cena').textContent = byMeal.Cena.length + ' med.';
 
-            // Dibujar gráficos SVG nativos con tamaños fijos y viewBox
             renderLineChart(filtered);
             renderBarChart(mealAvg);
         }
@@ -2272,6 +2104,8 @@
                 }
             });
 
+            const zoneHigh = '<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + Math.max(0, y200 - padT) + '" fill="#fef3c7" opacity="0.55"/>';
+            const zoneLow = '<rect x="' + padL + '" y="' + y70 + '" width="' + plotW + '" height="' + Math.max(0, (padT + plotH) - y70) + '" fill="#fee2e2" opacity="0.55"/>';
             const ref200 = '<line x1="' + padL + '" y1="' + y200 + '" x2="' + (w - padR) + '" y2="' + y200 + '" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>';
             const ref70 = '<line x1="' + padL + '" y1="' + y70 + '" x2="' + (w - padR) + '" y2="' + y70 + '" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,4"/>';
 
@@ -2298,6 +2132,8 @@
 
             container.innerHTML =
                 '<svg viewBox="0 0 ' + w + ' ' + h + '" width="440" height="210" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;">' +
+                    zoneHigh +
+                    zoneLow +
                     gridLines +
                     ref200 +
                     ref70 +
@@ -2365,7 +2201,6 @@
             }, 2600);
         }
 
-        // Exponer funciones al ámbito global para los atributos onclick/oninput
         window.switchTab = switchTab;
         window.selectMeal = selectMeal;
         window.clearGlucose = clearGlucose;
@@ -2383,7 +2218,6 @@
         window.clearAllRecords = clearAllRecords;
         window.setReportPeriod = setReportPeriod;
 
-        // Arranque
         updateClock();
         setInterval(updateClock, 30000);
         autoSelectMealByTime();
